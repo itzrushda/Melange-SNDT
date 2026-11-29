@@ -39,110 +39,38 @@
       "collegeId": "SC07",
       "activeSessions": 1,
       "createdAt": "2026-11-27T17:29:33.121Z",
-      "lastLogin": "2026-11-28T10:26:38.740Z",
-      "updatedAt": "2026-11-28T10:26:52.045Z"
+      "lastLogin": "2026-11-29T11:43:36.406Z",
+      "updatedAt": "2026-11-29T11:46:31.258Z"
     },
     {
       "_id": "usr_admin_9b8975829dc388941520596b",
-      "username": "Vikass",
-      "passwordHash": "bbd51c224a4f094fd2a001b8a16df5ee9a37b618c1e935b52287a8c400e8ab5dbc336ec670802bbe5dcd8e88e6f0ed4a3a6c5cc4c97af0b9e5408e8d91aa67df",
-      "passwordSalt": "e2a193cba08d5104107e512a253444a0",
+      "username": "Vikas",
+      "passwordHash": "92b303a5faf37bf6c943fdc251ee10f76e714c4bc22f04579d7e28f309e300ca7cba0385c21fe907c3f28c2d80d08c6d63fea14c8151987f29ad1279eef92c9c",
+      "passwordSalt": "aea948c7268a48e2dab44e06f1d04f54",
       "name": "Vikas Shirode",
       "role": "admin",
       "title": "Event Administrator",
       "activeSessions": 3,
       "createdAt": "2026-11-27T18:02:02.253Z",
-      "lastLogin": "2026-11-28T10:47:36.653Z",
-      "updatedAt": "2026-11-28T10:48:07.629Z"
+      "lastLogin": "2026-11-29T11:10:06.755Z",
+      "updatedAt": "2026-11-29T11:10:40.841Z"
+    },
+    {
+      "_id": "usr_gs_6c1fda60a44662601a5909c0",
+      "username": "DDyy",
+      "passwordHash": "5b0237cf5b9249835007a4d1a0e6f0694a1d4baac46ef0e154c6a277b8e9457065ba7b082b8c791f52ea336b061ffc2ab96ed0d0b70e4b2e19aa9ae2fbb3ebee",
+      "passwordSalt": "5d93e39a01d149dabc8f244e25891e83",
+      "name": "Diya",
+      "role": "college_gs",
+      "title": "General Secretary",
+      "collegeId": "SC07",
+      "activeSessions": 0,
+      "createdAt": "2026-11-29T07:22:02.698Z",
+      "lastLogin": "2026-11-29T07:22:10.214Z",
+      "updatedAt": "2026-11-29T07:22:23.301Z"
     }
   ],
-  "colleges": [
-    {
-      "_id": "col_1",
-      "id": "AEC04",
-      "name": "AEC Metro College",
-      "code": "AEC",
-      "status": "Active",
-      "gsName": "Rohit Sharma",
-      "gsEmail": "gs.aec@gmail.com",
-      "contact": "+91 98765 43210",
-      "participantCount": 412,
-      "city": "Mumbai"
-    },
-    {
-      "_id": "col_2",
-      "id": "STX01",
-      "name": "St. Xavier's College",
-      "code": "STX",
-      "status": "Active",
-      "gsName": "Rahul Sharma",
-      "gsEmail": "rahul.gs@stxaviers.edu",
-      "contact": "+91 98765 43210",
-      "participantCount": 320,
-      "city": "Mumbai"
-    },
-    {
-      "_id": "col_3",
-      "id": "IITB02",
-      "name": "IIT Bombay",
-      "code": "IITB",
-      "status": "Active",
-      "gsName": "Sneha Patel",
-      "gsEmail": "sneha.gs@iitb.ac.in",
-      "contact": "+91 98765 11223",
-      "participantCount": 285,
-      "city": "Powai"
-    },
-    {
-      "_id": "col_4",
-      "id": "COEP03",
-      "name": "COEP Technological University",
-      "code": "COEP",
-      "status": "Active",
-      "gsName": "Priya Deshmukh",
-      "gsEmail": "gs.gymkhana@coeptech.ac.in",
-      "contact": "+91 98231 10022",
-      "participantCount": 198,
-      "city": "Pune"
-    },
-    {
-      "_id": "col_5",
-      "id": "KJS05",
-      "name": "KJ Somaiya College",
-      "code": "KJS",
-      "status": "Active",
-      "gsName": "Amit Varma",
-      "gsEmail": "amit.gs@somaiya.edu",
-      "contact": "+91 97654 32109",
-      "participantCount": 164,
-      "city": "Vidyavihar"
-    },
-    {
-      "_id": "col_6",
-      "id": "VJTI06",
-      "name": "VJTI Mumbai",
-      "code": "VJTI",
-      "status": "Active",
-      "gsName": "Kunal Patil",
-      "gsEmail": "gs.vjti@gmail.com",
-      "contact": "+91 98200 45678",
-      "participantCount": 145,
-      "city": "Matunga"
-    },
-    {
-      "_id": "col_4ea83ceda6f7",
-      "id": "SC07",
-      "name": "SNDT College",
-      "code": "SC",
-      "status": "Active",
-      "gsName": "Diya",
-      "gsEmail": "",
-      "contact": "",
-      "participantCount": 0,
-      "city": "",
-      "createdAt": "2026-11-27T17:29:32.959Z"
-    }
-  ],
+  "colleges": [],
   "events": [
     {
       "_id": "ev_dance",
@@ -689,6 +617,166 @@
       "success": true,
       "userId": "usr_admin_9b8975829dc388941520596b",
       "createdAt": "2026-11-28T10:47:36.655Z"
+    },
+    {
+      "_id": "id_g6yzlvgbv",
+      "username": "DDyy",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_6c1fda60a44662601a5909c0",
+      "createdAt": "2026-11-29T07:22:10.219Z"
+    },
+    {
+      "_id": "id_9fthf7fff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:34.127Z"
+    },
+    {
+      "_id": "id_23ev2ylej",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:40.093Z"
+    },
+    {
+      "_id": "id_ee3rk8s30",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:48.319Z"
+    },
+    {
+      "_id": "id_etqi6fuj8",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:56.802Z"
+    },
+    {
+      "_id": "id_h0n40b3co",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:10.129Z"
+    },
+    {
+      "_id": "id_81xmu57df",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:14.532Z"
+    },
+    {
+      "_id": "id_4jry2kp8a",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:20.998Z"
+    },
+    {
+      "_id": "id_utds61xu3",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:25.829Z"
+    },
+    {
+      "_id": "id_3yto5fjd3",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:29.136Z"
+    },
+    {
+      "_id": "id_ly2h4xnge",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:30.747Z"
+    },
+    {
+      "_id": "id_ehvmmifte",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:37.528Z"
+    },
+    {
+      "_id": "id_yy0u39wj8",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:28.730Z"
+    },
+    {
+      "_id": "id_9r67hm0wx",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:33.425Z"
+    },
+    {
+      "_id": "id_2odmexzl7",
+      "username": "Viikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:47.710Z"
+    },
+    {
+      "_id": "id_x1xaht79z",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:52.318Z"
+    },
+    {
+      "_id": "id_ss0q1buij",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T08:28:32.042Z"
+    },
+    {
+      "_id": "id_xb9mn5ji6",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_be219234c5b1d3e29deefaec",
+      "createdAt": "2026-11-29T10:11:29.291Z"
+    },
+    {
+      "_id": "id_g22gfgfff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T11:10:06.760Z"
+    },
+    {
+      "_id": "id_moungq4p1",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_be219234c5b1d3e29deefaec",
+      "createdAt": "2026-11-29T11:43:36.412Z"
     }
   ]
 }

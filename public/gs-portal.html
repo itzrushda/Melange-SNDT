@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Melange '26 - General Secretary Portal</title>
+  <title>Melange '26 - CL Portal</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Alex Brush for cursive festive branding -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1934,7 +1934,7 @@
         <div class="login-title-row">
           <span class="cursive-fest-logo">Melange <span class="fest-year-badge">'26</span></span>
         </div>
-        <div class="login-subtitle">General Secretary Portal</div>
+        <div class="login-subtitle">CL Portal</div>
         <p class="login-desc">Contingent registration &amp; delegation management for participating colleges.</p>
       </div>
 
@@ -1947,7 +1947,7 @@
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
           <div class="form-group">
             <label class="form-label" for="loginGsCode">
-              <span>GS Database Username</span>
+              <span>CL Database Username</span>
               <span class="req">*</span>
             </label>
             <div class="input-wrapper">
@@ -1969,10 +1969,10 @@
           </div>
 
           <button type="submit" id="loginSubmitBtn" class="btn-gradient-primary" style="margin-top: 10px;">
-            <span>Login as GS</span>
+            <span>Login as CL</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
-          <button type="button" class="login-form-toggle" onclick="showGsRegistrationForm()">First time? Create College / GS account</button>
+          <button type="button" class="login-form-toggle" onclick="showGsRegistrationForm()">First time? Create a CL account</button>
         </form>
 
         <form id="gsRegistrationForm" onsubmit="handleGsRegistrationSubmit(event)" style="display: none;">
@@ -2023,7 +2023,7 @@
       <header class="app-header">
         <div class="header-brand">
           <span class="header-logo-text">Melange</span>
-          <span class="header-gs-pill">GS PORTAL</span>
+          <span class="header-gs-pill">CL PORTAL</span>
         </div>
 
         <div class="header-actions">
@@ -2161,7 +2161,7 @@
           <!-- Search Box -->
           <div class="search-box-wrap">
             <i class="fa-solid fa-magnifying-glass input-icon-left"></i>
-            <input type="text" id="studentSearchInput" class="glass-input" placeholder="Search by name, roll no, event, dept..." oninput="handleStudentSearch(event)" />
+            <input type="text" id="studentSearchInput" class="glass-input" placeholder="Search by name, college, event, dept..." oninput="handleStudentSearch(event)" />
             <i class="fa-solid fa-circle-xmark search-clear-btn" id="searchClearBtn" onclick="clearStudentSearch()"></i>
           </div>
 
@@ -2246,15 +2246,15 @@
               </div>
             </div>
 
-            <!-- Roll Number -->
+            <!-- College Name -->
             <div class="form-group">
-              <label class="form-label" for="addStudentRoll">
-                <span>College Roll / PRN Number</span>
+              <label class="form-label" for="addStudentCollege">
+                <span>College Name</span>
                 <span class="req">*</span>
               </label>
               <div class="input-wrapper">
-                <i class="fa-solid fa-id-card input-icon-left"></i>
-                <input type="text" id="addStudentRoll" class="glass-input" placeholder="e.g. 112103045" required />
+                <i class="fa-solid fa-building-columns input-icon-left"></i>
+                <input type="text" id="addStudentCollege" class="glass-input" readonly required />
               </div>
             </div>
 
@@ -2435,7 +2435,7 @@
 
           <button type="button" class="btn-danger-outline" style="width: 100%; height: 46px; margin-top: 8px;" onclick="handleLogout()">
             <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Logout from GS Portal</span>
+            <span>Logout from CL Portal</span>
           </button>
         </div>
 
@@ -2951,7 +2951,7 @@
         : error.message || 'Authentication request failed.';
     }
 
-    async function showGsRegistrationForm() {
+    function showGsRegistrationForm() {
       document.getElementById('loginForm').style.display = 'none';
       document.getElementById('gsRegistrationForm').style.display = 'block';
     }
@@ -3046,7 +3046,7 @@
 
       try {
         const data = await authRequest('/api/auth/me', 'GET', null, token);
-        if (data.user.role !== 'college_gs') throw new Error('This account is not a College GS.');
+        if (data.user.role !== 'college_gs') throw new Error('This account is not a CL account.');
         currentSession = createGsSession(data.user, data.college);
         localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentSession));
         localStorage.setItem(STORAGE_KEY_IS_ADMIN, 'false');
@@ -3084,7 +3084,7 @@
           role: 'college_gs'
         }, null);
         if (!data.token || data.user.role !== 'college_gs') {
-          throw new Error('The database did not return a College GS session.');
+          throw new Error('The database did not return a CL session.');
         }
 
         sessionStorage.setItem(AUTH_TOKEN_KEY, data.token);
@@ -3097,7 +3097,7 @@
         showToast(authErrorMessage(error), 'error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Login as GS</span> <i class="fa-solid fa-arrow-right"></i>`;
+        submitBtn.innerHTML = `<span>Login as CL</span> <i class="fa-solid fa-arrow-right"></i>`;
       }
     }
 
@@ -3137,7 +3137,7 @@
       const submitBtn = document.getElementById('loginSubmitBtn');
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Login as GS</span> <i class="fa-solid fa-arrow-right"></i>`;
+        submitBtn.innerHTML = `<span>Login as CL</span> <i class="fa-solid fa-arrow-right"></i>`;
       }
     }
 
@@ -3217,6 +3217,7 @@
 
       // Add Student Form College label
       document.getElementById('addFormCollegeLabel').textContent = currentSession.name;
+      document.getElementById('addStudentCollege').value = currentSession.name;
 
       // Profile Tab
       updateProfileTab();
@@ -3482,7 +3483,7 @@
       if (currentSearchQuery) {
         students = students.filter(s => 
           (s.name && s.name.toLowerCase().includes(currentSearchQuery)) ||
-          (s.rollNo && s.rollNo.toLowerCase().includes(currentSearchQuery)) ||
+          (s.collegeName && s.collegeName.toLowerCase().includes(currentSearchQuery)) ||
           (s.dept && s.dept.toLowerCase().includes(currentSearchQuery)) ||
           getStudentEventNames(s).some(eventName => eventName.toLowerCase().includes(currentSearchQuery)) ||
           (s.studentId && s.studentId.toLowerCase().includes(currentSearchQuery))
@@ -3543,7 +3544,7 @@
                   <div class="student-name-row">
                     <span class="student-name">${escapeHtml(student.name)}</span>
                   </div>
-                  <div class="student-roll">ROLL: ${escapeHtml(student.rollNo)}</div>
+                  <div class="student-roll">COLLEGE: ${escapeHtml(student.collegeName || currentSession.name)}</div>
                 </div>
               </div>
               <span class="status-badge ${statusLower}">
@@ -3637,12 +3638,13 @@
         allStudents.some(other =>
           other.studentId !== student.studentId &&
           other.collegeId === student.collegeId &&
-          String(other.rollNo || '').toLowerCase() === String(student.rollNo || '').toLowerCase() &&
+          String(other.name || '').toLowerCase() === String(student.name || '').toLowerCase() &&
+          String(other.phone || '') === String(student.phone || '') &&
           getStudentEventIds(other).includes(event.id)
         )
       );
       if (duplicateEvent) {
-        showToast(`${student.rollNo} is already registered in ${duplicateEvent.title}.`, 'error');
+        showToast(`${student.name} is already registered in ${duplicateEvent.title}.`, 'error');
         return;
       }
 
@@ -3791,7 +3793,7 @@
       }
 
       const name = document.getElementById('addStudentName').value.trim();
-      const rollNo = document.getElementById('addStudentRoll').value.trim();
+      const collegeName = document.getElementById('addStudentCollege').value.trim();
       const dept = document.getElementById('addStudentDept').value.trim();
       const year = document.getElementById('addStudentYear').value.trim();
       const phone = document.getElementById('addStudentPhone').value.trim();
@@ -3800,7 +3802,7 @@
       const role = document.getElementById('addStudentRole').value;
 
       // Validate required fields
-      if (!name || !rollNo || !dept || !year || !phone) {
+      if (!name || !collegeName || !dept || !year || !phone) {
         showToast('Please fill in all required fields.', 'error');
         return;
       }
@@ -3821,11 +3823,12 @@
       // A student may join multiple events, but not the same event twice.
       const duplicateEvent = selectedEvents.find(event => allStudents.some(student =>
         student.collegeId === currentSession.id &&
-        String(student.rollNo || '').toLowerCase() === rollNo.toLowerCase() &&
+        String(student.name || '').toLowerCase() === name.toLowerCase() &&
+        String(student.phone || '') === phone &&
         getStudentEventIds(student).includes(event.id)
       ));
       if (duplicateEvent) {
-        showToast(`Roll No. ${rollNo} is already registered in ${duplicateEvent.title}!`, 'error');
+        showToast(`${name} is already registered in ${duplicateEvent.title}!`, 'error');
         return;
       }
 
@@ -3856,13 +3859,12 @@
       const newStudent = {
         studentId: studentId,
         collegeId: currentSession.id,
-        collegeName: currentSession.name,
+        collegeName: collegeName,
         name: name,
-        rollNo: rollNo,
         dept: dept,
         year: year,
         phone: phone,
-        email: email || `${rollNo.toLowerCase()}@${currentSession.id}.edu`,
+        email: email,
         assignedEventIds: eventIds,
         assignedEventNames: eventNames,
         assignedEventId: eventIds[0],
@@ -3879,6 +3881,7 @@
 
       // Reset form
       document.getElementById('addStudentForm').reset();
+      document.getElementById('addStudentCollege').value = currentSession.name;
       updateAddStudentEventsSummary();
       selectStudyYear('3rd Year', document.querySelectorAll('.year-pill-btn')[2]);
       selectContingentRole('Participant', document.querySelectorAll('.role-pill-btn')[0]);
@@ -3908,9 +3911,9 @@
         return;
       }
 
-      let csv = 'Student ID,Roll No,Full Name,Department,Year,Assigned Event,Role,Approval Status,Phone,Email,Enrolled At\n';
+      let csv = 'Student ID,College Name,Full Name,Department,Year,Assigned Event,Role,Approval Status,Phone,Email,Enrolled At\n';
       students.forEach(s => {
-        csv += `"${s.studentId}","${s.rollNo}","${s.name}","${s.dept}","${s.year}","${getStudentEventNames(s).join('; ')}","${s.role}","${s.approvalStatus}","${s.phone}","${s.email}","${s.enrolledAt}"\n`;
+        csv += `"${s.studentId}","${s.collegeName}","${s.name}","${s.dept}","${s.year}","${getStudentEventNames(s).join('; ')}","${s.role}","${s.approvalStatus}","${s.phone}","${s.email}","${s.enrolledAt}"\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

@@ -1732,66 +1732,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* Switch Toggle for Event Status (Open/Closed) */
-    .status-toggle-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .toggle-label {
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .toggle-label.open { color: #34d399; }
-    .toggle-label.closed { color: #f87171; }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 40px;
-      height: 22px;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: rgba(239, 68, 68, 0.4);
-      border: 1px solid rgba(239, 68, 68, 0.6);
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 22px;
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 14px;
-      width: 14px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 50%;
-    }
-
-    input:checked + .slider {
-      background-color: rgba(16, 185, 129, 0.5);
-      border-color: rgba(16, 185, 129, 0.8);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(18px);
-    }
-
     .btn-delete-event {
       width: 32px;
       height: 32px;
@@ -2071,6 +2011,29 @@
 
     .btn-view-college-students:hover {
       background: rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-delete-college {
+      width: 100%;
+      height: 36px;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-delete-college:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #ffffff;
     }
 
     /* ==========================================================================
@@ -2604,7 +2567,7 @@
                 </div>
                 <div class="kpi-value" id="statTotalStudents">0</div>
                 <div class="kpi-label">Total Students</div>
-                <div class="kpi-subtext">Across 6 colleges</div>
+                <div class="kpi-subtext" id="statCollegeCountText">Across 0 colleges</div>
               </div>
 
               <!-- Pending Approvals -->
@@ -2652,7 +2615,7 @@
               <div class="section-title">
                 <i class="fa-solid fa-building-columns"></i> College Participation
               </div>
-              <a class="section-action-link" onclick="switchTab('colleges')">View All (6)</a>
+              <a class="section-action-link" id="dashCollegeCount" onclick="switchTab('colleges')">View All (0)</a>
             </div>
 
             <div class="college-scroll-row" id="dashCollegeScroll">
@@ -2763,7 +2726,7 @@
             <!-- Summary Banner -->
             <div class="colleges-summary-card">
               <div class="colleges-summary-text">
-                <h3>6 Participating Colleges</h3>
+                <h3 id="registeredCollegeCount">0 Participating Colleges</h3>
                 <p id="collegesContingentSummary">Loading participation stats...</p>
               </div>
               <div style="font-size: 28px; color: #60a5fa;">
@@ -3133,6 +3096,38 @@
       localStorage.setItem(STORAGE_KEYS.COLLEGES, JSON.stringify(colleges));
     }
 
+    async function refreshAdminColleges() {
+      const data = await authRequest("/api/admin/colleges");
+      if (!Array.isArray(data.colleges)) {
+        throw new Error("The server returned an invalid college list.");
+      }
+
+      const badgeColors = ["#3b82f6", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4"];
+      const colleges = data.colleges.map((college, index) => {
+        if (!college || typeof college._id !== "string" || typeof college.name !== "string") {
+          throw new Error("The server returned a college without a valid ID or name.");
+        }
+
+        return {
+          dbId: college._id,
+          id: college.id || college._id,
+          name: college.name,
+          shortCode: college.code || college.id || college._id,
+          city: college.city || "City not provided",
+          gsName: college.gsName || "GS details pending",
+          gsDesignation: college.gsDesignation || "General Secretary",
+          email: college.email || college.gsEmail || "",
+          phone: college.phone || college.contact || "",
+          badgeColor: badgeColors[index % badgeColors.length],
+          contingentSize: college.contingentSize || 40,
+          avatar: college.avatar || "🏛️"
+        };
+      });
+
+      saveColleges(colleges);
+      return colleges;
+    }
+
     function getEvents() {
       try {
         const data = localStorage.getItem(STORAGE_KEYS.EVENTS);
@@ -3177,7 +3172,7 @@
       if (!token) {
         localStorage.removeItem(STORAGE_KEYS.IS_ADMIN);
         localStorage.removeItem(STORAGE_KEYS.SESSION);
-        showLoginScreen();
+        window.location.replace("home.html");
         refreshAdminSetupAvailability();
         return;
       }
@@ -3187,7 +3182,7 @@
         if (data.user.role !== "admin") throw new Error("This account is not an Admin.");
         localStorage.setItem(STORAGE_KEYS.IS_ADMIN, "true");
         localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(data.user));
-        showMainApp();
+        await showMainApp();
       } catch (error) {
         sessionStorage.removeItem(AUTH_TOKEN_KEY);
         localStorage.removeItem(STORAGE_KEYS.IS_ADMIN);
@@ -3265,7 +3260,8 @@
       }
     }
 
-    function showMainApp() {
+    async function showMainApp() {
+      await refreshAdminColleges();
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("mainAppShell").style.display = "flex";
       const session = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || "{}");
@@ -3298,8 +3294,9 @@
         localStorage.setItem(STORAGE_KEYS.IS_ADMIN, "true");
         localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(data.user));
         showToast(data.message || "Admin verified. Welcome to Control Center.", "success");
-        showMainApp();
+        await showMainApp();
       } catch (error) {
+        sessionStorage.removeItem(AUTH_TOKEN_KEY);
         const loginCard = document.getElementById("loginCard");
         loginCard.classList.remove("shake");
         void loginCard.offsetWidth; // trigger reflow
@@ -3384,7 +3381,7 @@
     /* ==========================================================================
        NAVIGATION & TABS
        ========================================================================== */
-    function switchTab(tabId, optionalStatusFilter = null) {
+    async function switchTab(tabId, optionalStatusFilter = null) {
       State.activeTab = tabId;
 
       // Update Tab Views
@@ -3422,6 +3419,15 @@
 
       // Scroll to top of app content
       window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (tabId === "colleges") {
+        try {
+          await refreshAdminColleges();
+          populateCollegeFilterDropdown();
+        } catch (error) {
+          showToast(`Could not refresh colleges: ${error.message}`, "error");
+        }
+      }
 
       renderAll();
     }
@@ -3476,6 +3482,8 @@
       document.getElementById("statApprovedStudents").textContent = approvedCount;
       document.getElementById("statTotalEvents").textContent = totalEvents;
       document.getElementById("statOpenEventsText").textContent = `${openEvents} Open for Entry`;
+      document.getElementById("statCollegeCountText").textContent = `Across ${colleges.length} colleges`;
+      document.getElementById("dashCollegeCount").textContent = `View All (${colleges.length})`;
 
       // Urgent Banner
       const urgentBanner = document.getElementById("dashUrgentBanner");
@@ -3570,7 +3578,7 @@
       const select = document.getElementById("collegeFilterSelect");
       if (!select) return;
 
-      let options = `<option value="ALL">All Colleges (6 Colleges)</option>`;
+      let options = `<option value="ALL">All Colleges (${colleges.length} Colleges)</option>`;
       colleges.forEach(col => {
         options += `<option value="${escapeHtml(col.id)}">${escapeHtml(col.name)} (${escapeHtml(col.shortCode)})</option>`;
       });
@@ -3924,7 +3932,6 @@
         `;
 
         zoneEvents.forEach(ev => {
-          const isOpen = (ev.status || "Open").toLowerCase() === "open";
           // Count students enrolled in this event
           const registeredCount = students.filter(s => s.assignedEventId === ev.id || s.assignedEventName === ev.title).length;
           const maxP = ev.maxParticipants || 50;
@@ -3965,16 +3972,6 @@
               </div>
 
               <div class="event-card-footer">
-                <div class="status-toggle-wrap" onclick="toggleEventStatus('${escapeHtml(ev.id)}')">
-                  <label class="switch" onclick="event.stopPropagation()">
-                    <input type="checkbox" ${isOpen ? 'checked' : ''} onchange="toggleEventStatus('${escapeHtml(ev.id)}')">
-                    <span class="slider"></span>
-                  </label>
-                  <span class="toggle-label ${isOpen ? 'open' : 'closed'}">
-                    ${isOpen ? '<i class="fa-solid fa-door-open"></i> Registrations OPEN' : '<i class="fa-solid fa-door-closed"></i> CLOSED'}
-                  </span>
-                </div>
-
                 <button class="btn-delete-event" onclick="promptDeleteEvent('${escapeHtml(ev.id)}')" title="Delete Event">
                   <i class="fa-solid fa-trash-can"></i>
                 </button>
@@ -3997,20 +3994,6 @@
         }
       });
       renderEvents();
-    }
-
-    function toggleEventStatus(eventId) {
-      const events = getEvents();
-      const index = events.findIndex(e => e.id === eventId);
-      if (index === -1) return;
-
-      const current = (events[index].status || "Open").toLowerCase();
-      const updatedStatus = current === "open" ? "Closed" : "Open";
-      events[index].status = updatedStatus;
-
-      saveEvents(events);
-      showToast(`${events[index].title} status changed to ${updatedStatus.toUpperCase()}.`, "info");
-      renderAll();
     }
 
     /* Add Event Modal Handlers */
@@ -4113,6 +4096,19 @@
         `${totalEnrolled} total enrolled students across participating contingents`;
 
       const container = document.getElementById("collegesListContainer");
+      document.getElementById("registeredCollegeCount").textContent =
+        `${colleges.length} Participating Colleges`;
+
+      if (colleges.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h3>No colleges registered yet</h3>
+            <p>Colleges will appear here after a GS creates an account using the college name.</p>
+          </div>
+        `;
+        return;
+      }
 
       container.innerHTML = colleges.map(col => {
         const colStudents = students.filter(s => (s.collegeId || "").toLowerCase() === (col.id || "").toLowerCase());
@@ -4149,11 +4145,11 @@
                   <span class="gs-name"><i class="fa-solid fa-user-shield" style="color: var(--gold-400);"></i> ${escapeHtml(col.gsName)}</span>
                   <span class="gs-desig">${escapeHtml(col.gsDesignation)}</span>
                 </div>
-                <span class="gs-cred-tag" title="GS Portal Code">${escapeHtml(col.gsCode)}</span>
+                <span class="gs-cred-tag" title="College code">${escapeHtml(col.shortCode)}</span>
               </div>
               <div class="gs-contact-row">
-                <a href="tel:${escapeHtml(col.phone)}"><i class="fa-solid fa-phone"></i> ${escapeHtml(col.phone)}</a>
-                <a href="mailto:${escapeHtml(col.email)}"><i class="fa-solid fa-envelope"></i> Email GS</a>
+                ${col.phone ? `<a href="tel:${escapeHtml(col.phone)}"><i class="fa-solid fa-phone"></i> ${escapeHtml(col.phone)}</a>` : ""}
+                ${col.email ? `<a href="mailto:${escapeHtml(col.email)}"><i class="fa-solid fa-envelope"></i> Email GS</a>` : ""}
               </div>
             </div>
 
@@ -4189,12 +4185,41 @@
             </div>
 
             <!-- View Students in Approvals Tab Button -->
-            <button class="btn-view-college-students" onclick="filterByCollegeAndSwitch('${escapeHtml(col.id)}')">
+            <button class="btn-view-college-students" type="button" data-filter-college="${escapeHtml(col.id)}">
               <i class="fa-solid fa-users-viewfinder"></i> Review Contingent Students (${total})
+            </button>
+            <button class="btn-delete-college" type="button" data-delete-college="${escapeHtml(col.dbId)}">
+              <i class="fa-solid fa-trash-can"></i> Delete College
             </button>
           </div>
         `;
       }).join("");
+    }
+
+    async function handleCollegeDelete(button) {
+      const dbId = button.dataset.deleteCollege;
+      const college = getColleges().find(item => item.dbId === dbId);
+      if (!college) {
+        showToast("College record not found. Refresh the Colleges tab and try again.", "error");
+        return;
+      }
+
+      if (!confirm(`Delete "${college.name}" from the college directory? Its GS account and registration records will be retained.`)) {
+        return;
+      }
+
+      button.disabled = true;
+      try {
+        await authRequest(`/api/admin/colleges/${encodeURIComponent(dbId)}`, "DELETE");
+        await refreshAdminColleges();
+        populateCollegeFilterDropdown();
+        renderAll();
+        showToast(`Deleted ${college.name} from the college directory.`, "success");
+      } catch (error) {
+        showToast(`Could not delete college: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
     }
 
     /* ==========================================================================
@@ -4279,6 +4304,18 @@
        ========================================================================== */
     document.addEventListener("DOMContentLoaded", function() {
       initSeedData();
+      document.getElementById("collegesListContainer").addEventListener("click", event => {
+        const deleteButton = event.target.closest("[data-delete-college]");
+        if (deleteButton) {
+          handleCollegeDelete(deleteButton);
+          return;
+        }
+
+        const filterButton = event.target.closest("[data-filter-college]");
+        if (filterButton) {
+          filterByCollegeAndSwitch(filterButton.dataset.filterCollege);
+        }
+      });
       checkAuthSession();
     });
   </script>
