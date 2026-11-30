@@ -15,34 +15,6 @@
       "updatedAt": "2026-11-23T04:08:24.529Z"
     },
     {
-      "_id": "usr_gs_4062701dd5195de86ec14237",
-      "username": "diiya",
-      "passwordHash": "8edb2c5577966c036d7a566e6d0509ea05ef5e0800745e2e1a015560ffc75a70233ab130ee3bcb03fbc4b3a8b368792f593a87ad0444f216d835bb274e2ad257",
-      "passwordSalt": "ec388f45a4264c706eb912891ec268d1",
-      "name": "Diya",
-      "role": "college_gs",
-      "title": "General Secretary",
-      "collegeId": "COEP03",
-      "activeSessions": 0,
-      "createdAt": "2026-11-24T09:52:02.816Z",
-      "lastLogin": "2026-11-24T09:52:10.248Z",
-      "updatedAt": "2026-11-24T09:55:09.816Z"
-    },
-    {
-      "_id": "usr_gs_be219234c5b1d3e29deefaec",
-      "username": "Diya",
-      "passwordHash": "86e433a1f51a875a22109bc9b03aead6340f8da8e7af5b7ab1438edb7a2730be7bc14657b44ed36c7f60777642f87cc1524e2c1ca78daa76f3eb2ad403c42036",
-      "passwordSalt": "1b61c3e0eae779dd01a344e8783f6452",
-      "name": "Diya",
-      "role": "college_gs",
-      "title": "General Secretary",
-      "collegeId": "SC07",
-      "activeSessions": 1,
-      "createdAt": "2026-11-27T17:29:33.121Z",
-      "lastLogin": "2026-11-29T11:43:36.406Z",
-      "updatedAt": "2026-11-29T11:46:31.258Z"
-    },
-    {
       "_id": "usr_admin_9b8975829dc388941520596b",
       "username": "Vikas",
       "passwordHash": "92b303a5faf37bf6c943fdc251ee10f76e714c4bc22f04579d7e28f309e300ca7cba0385c21fe907c3f28c2d80d08c6d63fea14c8151987f29ad1279eef92c9c",
@@ -52,25 +24,39 @@
       "title": "Event Administrator",
       "activeSessions": 3,
       "createdAt": "2026-11-27T18:02:02.253Z",
-      "lastLogin": "2026-11-29T11:10:06.755Z",
-      "updatedAt": "2026-11-29T11:10:40.841Z"
+      "lastLogin": "2026-11-29T18:01:01.901Z",
+      "updatedAt": "2026-11-29T18:01:42.872Z"
     },
     {
-      "_id": "usr_gs_6c1fda60a44662601a5909c0",
-      "username": "DDyy",
-      "passwordHash": "5b0237cf5b9249835007a4d1a0e6f0694a1d4baac46ef0e154c6a277b8e9457065ba7b082b8c791f52ea336b061ffc2ab96ed0d0b70e4b2e19aa9ae2fbb3ebee",
-      "passwordSalt": "5d93e39a01d149dabc8f244e25891e83",
-      "name": "Diya",
+      "_id": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
+      "username": "dddd",
+      "passwordHash": "213d3f7385baf180945bfe6b20352d481bcd0b5bacd609292edf9ec3f9f089ec4e0636142002052656a629966d530ffe30f91a0845f64d2ecad6982ff5883a2b",
+      "passwordSalt": "0cf9d4bbf4f183c996c383b1e94450d1",
+      "name": "dddd",
       "role": "college_gs",
       "title": "General Secretary",
-      "collegeId": "SC07",
-      "activeSessions": 0,
-      "createdAt": "2026-11-29T07:22:02.698Z",
-      "lastLogin": "2026-11-29T07:22:10.214Z",
-      "updatedAt": "2026-11-29T07:22:23.301Z"
+      "collegeId": "DDDD01",
+      "activeSessions": 1,
+      "createdAt": "2026-11-29T18:02:15.116Z",
+      "lastLogin": "2026-11-29T18:02:23.152Z",
+      "updatedAt": "2026-11-29T18:02:23.152Z"
     }
   ],
-  "colleges": [],
+  "colleges": [
+    {
+      "_id": "col_1646dd788b1e",
+      "id": "DDDD01",
+      "name": "dddd",
+      "code": "DDDD",
+      "status": "Active",
+      "gsName": "dddd",
+      "gsEmail": "",
+      "contact": "",
+      "participantCount": 0,
+      "city": "",
+      "createdAt": "2026-11-29T18:02:15.001Z"
+    }
+  ],
   "events": [
     {
       "_id": "ev_dance",
@@ -395,46 +381,6 @@
   ],
   "loginHistory": [
     {
-      "_id": "id_id092igsq",
-      "username": "diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-21T07:29:19.237Z"
-    },
-    {
-      "_id": "id_fjatvhdez",
-      "username": "diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-21T07:34:53.363Z"
-    },
-    {
-      "_id": "id_swzof7ixd",
-      "username": "diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-21T07:36:08.613Z"
-    },
-    {
-      "_id": "id_2dodz4k2y",
-      "username": "diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-21T07:45:21.957Z"
-    },
-    {
-      "_id": "id_oaxr0cnon",
-      "username": "diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-21T07:45:23.270Z"
-    },
-    {
       "_id": "id_3w6dui8ow",
       "username": "uuuu",
       "role": "college_gs",
@@ -459,28 +405,12 @@
       "createdAt": "2026-11-23T04:07:48.979Z"
     },
     {
-      "_id": "id_3k0dv7mei",
-      "username": "diiya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_4062701dd5195de86ec14237",
-      "createdAt": "2026-11-24T09:52:10.250Z"
-    },
-    {
       "_id": "id_rxtjv32q9",
       "username": "vik",
       "role": "admin",
       "success": true,
       "userId": "usr_admin_bfcd2583bbc8635b7d605808",
       "createdAt": "2026-11-24T10:02:22.941Z"
-    },
-    {
-      "_id": "id_bi38y7u6c",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-27T17:29:41.878Z"
     },
     {
       "_id": "id_s56oj9s0v",
@@ -555,14 +485,6 @@
       "createdAt": "2026-11-27T18:02:10.446Z"
     },
     {
-      "_id": "id_ead13hdcq",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-27T18:02:29.334Z"
-    },
-    {
       "_id": "id_r9hlt72mv",
       "username": "Vikas",
       "role": "admin",
@@ -571,36 +493,12 @@
       "createdAt": "2026-11-27T18:08:41.291Z"
     },
     {
-      "_id": "id_ly1a9f0rw",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-27T18:10:22.903Z"
-    },
-    {
       "_id": "id_qc6odb8nb",
       "username": "Vikas",
       "role": "admin",
       "success": true,
       "userId": "usr_admin_9b8975829dc388941520596b",
       "createdAt": "2026-11-27T18:14:05.640Z"
-    },
-    {
-      "_id": "id_ajg9c9vi9",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-27T18:14:49.768Z"
-    },
-    {
-      "_id": "id_cz34uldra",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-28T10:26:38.746Z"
     },
     {
       "_id": "id_816qfa7kk",
@@ -617,14 +515,6 @@
       "success": true,
       "userId": "usr_admin_9b8975829dc388941520596b",
       "createdAt": "2026-11-28T10:47:36.655Z"
-    },
-    {
-      "_id": "id_g6yzlvgbv",
-      "username": "DDyy",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_6c1fda60a44662601a5909c0",
-      "createdAt": "2026-11-29T07:22:10.219Z"
     },
     {
       "_id": "id_9fthf7fff",
@@ -755,14 +645,6 @@
       "createdAt": "2026-11-29T08:28:32.042Z"
     },
     {
-      "_id": "id_xb9mn5ji6",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-29T10:11:29.291Z"
-    },
-    {
       "_id": "id_g22gfgfff",
       "username": "Vikas",
       "role": "admin",
@@ -771,12 +653,36 @@
       "createdAt": "2026-11-29T11:10:06.760Z"
     },
     {
-      "_id": "id_moungq4p1",
+      "_id": "id_w26ch1zz9",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T18:01:01.904Z"
+    },
+    {
+      "_id": "id_legrstwrr",
       "username": "Diya",
       "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:57.084Z"
+    },
+    {
+      "_id": "id_zsqohrt3h",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:58.417Z"
+    },
+    {
+      "_id": "id_pub37yrcs",
+      "username": "dddd",
+      "role": "college_gs",
       "success": true,
-      "userId": "usr_gs_be219234c5b1d3e29deefaec",
-      "createdAt": "2026-11-29T11:43:36.412Z"
+      "userId": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
+      "createdAt": "2026-11-29T18:02:23.154Z"
     }
   ]
 }

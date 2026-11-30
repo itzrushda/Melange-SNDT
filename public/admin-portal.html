@@ -3172,7 +3172,7 @@
       if (!token) {
         localStorage.removeItem(STORAGE_KEYS.IS_ADMIN);
         localStorage.removeItem(STORAGE_KEYS.SESSION);
-        window.location.replace("home.html");
+        showLoginScreen();
         refreshAdminSetupAvailability();
         return;
       }

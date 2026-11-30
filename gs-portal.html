@@ -3019,8 +3019,8 @@
       return {
         ...profile,
         id: profile.id || user.collegeId || user.id,
-        name: profile.name || databaseCollege?.name || user.name,
-        shortCode: profile.shortCode || databaseCollege?.code || user.username.replace(/-GS$/i, ''),
+        name: profile.name || databaseCollege?.name || 'College not assigned',
+        shortCode: profile.shortCode || databaseCollege?.code || '',
         city: profile.city || databaseCollege?.city || '',
         gsName: user.name || profile.gsName,
         gsDesignation: profile.gsDesignation || user.title || 'General Secretary',
