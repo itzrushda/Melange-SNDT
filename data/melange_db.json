@@ -8,10 +8,10 @@
       "name": "Vikas Shirode",
       "role": "admin",
       "title": "Event Administrator",
-      "activeSessions": 3,
+      "activeSessions": 4,
       "createdAt": "2026-11-27T18:02:02.253Z",
-      "lastLogin": "2026-11-29T18:01:01.901Z",
-      "updatedAt": "2026-11-29T18:01:42.872Z"
+      "lastLogin": "2026-12-01T16:46:58.169Z",
+      "updatedAt": "2026-12-01T16:46:58.169Z"
     },
     {
       "_id": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
@@ -50,10 +50,10 @@
       "role": "college_gs",
       "title": "General Secretary",
       "collegeId": "SC02",
-      "activeSessions": 1,
+      "activeSessions": 0,
       "createdAt": "2026-12-01T16:04:25.027Z",
-      "lastLogin": "2026-12-01T16:04:41.530Z",
-      "updatedAt": "2026-12-01T16:04:41.531Z"
+      "lastLogin": "2026-12-01T16:43:45.601Z",
+      "updatedAt": "2026-12-01T16:45:57.183Z"
     }
   ],
   "loginHistory": [
@@ -368,6 +368,38 @@
       "success": true,
       "userId": "usr_gs_bc9cfede26d6fe8c0f73b4a6",
       "createdAt": "2026-12-01T16:04:41.534Z"
+    },
+    {
+      "_id": "id_uq2o2bek5",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-12-01T16:40:40.163Z"
+    },
+    {
+      "_id": "id_flj3uomyp",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_bc9cfede26d6fe8c0f73b4a6",
+      "createdAt": "2026-12-01T16:42:01.641Z"
+    },
+    {
+      "_id": "id_vnx0ikw5m",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_bc9cfede26d6fe8c0f73b4a6",
+      "createdAt": "2026-12-01T16:43:45.603Z"
+    },
+    {
+      "_id": "id_g4zeu61hh",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-12-01T16:46:58.170Z"
     }
   ],
   "colleges": [
