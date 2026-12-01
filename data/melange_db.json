@@ -1,20 +1,6 @@
 {
   "users": [
     {
-      "_id": "usr_gs_bf864358b76c53be4b34e778",
-      "username": "iiii",
-      "passwordHash": "f257b99e91599cb25bb2464076534c8a3f5c832273a45667d9c6beaeba56c04b884cb0ffefc52ae95b51020276c2e80280968c4d57d18fb86ce036b6e38ea294",
-      "passwordSalt": "c77b829ddd7c4d203f25cda0eff4f6fb",
-      "name": "uuuu",
-      "role": "college_gs",
-      "title": "General Secretary",
-      "collegeId": "KJS05",
-      "activeSessions": 0,
-      "createdAt": "2026-11-23T04:07:31.042Z",
-      "lastLogin": "2026-11-23T04:07:48.970Z",
-      "updatedAt": "2026-11-23T04:08:24.529Z"
-    },
-    {
       "_id": "usr_admin_9b8975829dc388941520596b",
       "username": "Vikas",
       "passwordHash": "92b303a5faf37bf6c943fdc251ee10f76e714c4bc22f04579d7e28f309e300ca7cba0385c21fe907c3f28c2d80d08c6d63fea14c8151987f29ad1279eef92c9c",
@@ -40,6 +26,326 @@
       "createdAt": "2026-11-29T18:02:15.116Z",
       "lastLogin": "2026-11-29T18:02:23.152Z",
       "updatedAt": "2026-11-29T18:02:23.152Z"
+    },
+    {
+      "_id": "usr_gs_bf864358b76c53be4b34e778",
+      "username": "iiii",
+      "passwordHash": "f257b99e91599cb25bb2464076534c8a3f5c832273a45667d9c6beaeba56c04b884cb0ffefc52ae95b51020276c2e80280968c4d57d18fb86ce036b6e38ea294",
+      "passwordSalt": "c77b829ddd7c4d203f25cda0eff4f6fb",
+      "name": "uuuu",
+      "role": "college_gs",
+      "title": "General Secretary",
+      "collegeId": "KJS05",
+      "activeSessions": 0,
+      "createdAt": "2026-11-23T04:07:31.042Z",
+      "lastLogin": "2026-11-23T04:07:48.970Z",
+      "updatedAt": "2026-11-23T04:08:24.529Z"
+    }
+  ],
+  "loginHistory": [
+    {
+      "_id": "id_21k01bf8x",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:30:47.146Z"
+    },
+    {
+      "_id": "id_23ev2ylej",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:40.093Z"
+    },
+    {
+      "_id": "id_2odmexzl7",
+      "username": "Viikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:47.710Z"
+    },
+    {
+      "_id": "id_3bz8oqpii",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:02:10.446Z"
+    },
+    {
+      "_id": "id_3w6dui8ow",
+      "username": "uuuu",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-23T04:06:54.051Z"
+    },
+    {
+      "_id": "id_3yto5fjd3",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:29.136Z"
+    },
+    {
+      "_id": "id_4ekl72g9g",
+      "username": "uuuu",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-23T04:07:43.001Z"
+    },
+    {
+      "_id": "id_4jry2kp8a",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:20.998Z"
+    },
+    {
+      "_id": "id_816qfa7kk",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-28T10:27:04.132Z"
+    },
+    {
+      "_id": "id_81xmu57df",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:14.532Z"
+    },
+    {
+      "_id": "id_9fthf7fff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:34.127Z"
+    },
+    {
+      "_id": "id_9r67hm0wx",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:33.425Z"
+    },
+    {
+      "_id": "id_c9o9jtylz",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:33:01.346Z"
+    },
+    {
+      "_id": "id_d9otjj8lv",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-28T10:47:36.655Z"
+    },
+    {
+      "_id": "id_ee3rk8s30",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:48.319Z"
+    },
+    {
+      "_id": "id_ehvmmifte",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:37.528Z"
+    },
+    {
+      "_id": "id_etqi6fuj8",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:56.802Z"
+    },
+    {
+      "_id": "id_g22gfgfff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T11:10:06.760Z"
+    },
+    {
+      "_id": "id_ggsazc212",
+      "username": "iiii",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_bf864358b76c53be4b34e778",
+      "createdAt": "2026-11-23T04:07:48.979Z"
+    },
+    {
+      "_id": "id_h0n40b3co",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:10.129Z"
+    },
+    {
+      "_id": "id_legrstwrr",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:57.084Z"
+    },
+    {
+      "_id": "id_ly2h4xnge",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:30.747Z"
+    },
+    {
+      "_id": "id_oybd3lowj",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:33:01.979Z"
+    },
+    {
+      "_id": "id_pub37yrcs",
+      "username": "dddd",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
+      "createdAt": "2026-11-29T18:02:23.154Z"
+    },
+    {
+      "_id": "id_qc6odb8nb",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:14:05.640Z"
+    },
+    {
+      "_id": "id_qmuwntwnk",
+      "username": "",
+      "role": "admin",
+      "success": false,
+      "reason": "missing_credentials",
+      "createdAt": "2026-11-27T17:35:04.857Z"
+    },
+    {
+      "_id": "id_r9hlt72mv",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:08:41.291Z"
+    },
+    {
+      "_id": "id_rxtjv32q9",
+      "username": "vik",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_bfcd2583bbc8635b7d605808",
+      "createdAt": "2026-11-24T10:02:22.941Z"
+    },
+    {
+      "_id": "id_s56oj9s0v",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:30:46.144Z"
+    },
+    {
+      "_id": "id_ss0q1buij",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T08:28:32.042Z"
+    },
+    {
+      "_id": "id_t813qhz6a",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:58:55.072Z"
+    },
+    {
+      "_id": "id_utds61xu3",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:25.829Z"
+    },
+    {
+      "_id": "id_utmpwtlv3",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:58:57.650Z"
+    },
+    {
+      "_id": "id_w26ch1zz9",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T18:01:01.904Z"
+    },
+    {
+      "_id": "id_x1xaht79z",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:52.318Z"
+    },
+    {
+      "_id": "id_xhqrp8xm9",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:32:56.811Z"
+    },
+    {
+      "_id": "id_yy0u39wj8",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:28.730Z"
+    },
+    {
+      "_id": "id_zsqohrt3h",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:58.417Z"
     }
   ],
   "colleges": [
@@ -59,18 +365,6 @@
   ],
   "events": [
     {
-      "_id": "ev_dance",
-      "id": "ev_dance",
-      "name": "Solo Dance Face-off",
-      "category": "Cultural",
-      "date": "Feb 22, 2026",
-      "time": "10:00 AM",
-      "venue": "Main Amphitheatre",
-      "status": "Open",
-      "maxParticipants": 50,
-      "fee": 200
-    },
-    {
       "_id": "ev_band",
       "id": "ev_band",
       "name": "Battle of the Bands",
@@ -83,16 +377,16 @@
       "fee": 800
     },
     {
-      "_id": "ev_fashion",
-      "id": "ev_fashion",
-      "name": "Fashion Show",
-      "category": "Fashion & Art",
-      "date": "Feb 23, 2026",
-      "time": "05:00 PM",
-      "venue": "Grand Auditorium",
+      "_id": "ev_dance",
+      "id": "ev_dance",
+      "name": "Solo Dance Face-off",
+      "category": "Cultural",
+      "date": "Feb 22, 2026",
+      "time": "10:00 AM",
+      "venue": "Main Amphitheatre",
       "status": "Open",
-      "maxParticipants": 15,
-      "fee": 1000
+      "maxParticipants": 50,
+      "fee": 200
     },
     {
       "_id": "ev_drama",
@@ -105,6 +399,18 @@
       "status": "Open",
       "maxParticipants": 25,
       "fee": 500
+    },
+    {
+      "_id": "ev_fashion",
+      "id": "ev_fashion",
+      "name": "Fashion Show",
+      "category": "Fashion & Art",
+      "date": "Feb 23, 2026",
+      "time": "05:00 PM",
+      "venue": "Grand Auditorium",
+      "status": "Open",
+      "maxParticipants": 15,
+      "fee": 1000
     },
     {
       "_id": "ev_hack",
@@ -129,6 +435,24 @@
       "status": "Open",
       "maxParticipants": 30,
       "fee": 150
+    }
+  ],
+  "participants": [
+    {
+      "_id": "part_01",
+      "collegeId": "AEC04",
+      "name": "Aryan Kapoor",
+      "gender": "Male",
+      "department": "Computer Science",
+      "year": "2024",
+      "phone": "+91 98765 43210",
+      "email": "aryan.k@aecmetro.edu",
+      "eventId": "ev_dance",
+      "eventName": "Solo Dance Face-off",
+      "teamName": "Solo Entry",
+      "status": "Active",
+      "idCardUploaded": true,
+      "registeredAt": "2026-10-10T11:20:00.000Z"
     }
   ],
   "registrations": [
@@ -312,24 +636,6 @@
       "remarks": "Rejected duplicate registration."
     }
   ],
-  "participants": [
-    {
-      "_id": "part_01",
-      "collegeId": "AEC04",
-      "name": "Aryan Kapoor",
-      "gender": "Male",
-      "department": "Computer Science",
-      "year": "2024",
-      "phone": "+91 98765 43210",
-      "email": "aryan.k@aecmetro.edu",
-      "eventId": "ev_dance",
-      "eventName": "Solo Dance Face-off",
-      "teamName": "Solo Entry",
-      "status": "Active",
-      "idCardUploaded": true,
-      "registeredAt": "2026-10-10T11:20:00.000Z"
-    }
-  ],
   "activities": [
     {
       "_id": "act_01",
@@ -377,312 +683,6 @@
       "content": "All participating colleges are requested to report with student ID credentials at the Central Quadrangle.",
       "author": "Alex Carter (Fest Admin)",
       "date": "2026-10-15"
-    }
-  ],
-  "loginHistory": [
-    {
-      "_id": "id_3w6dui8ow",
-      "username": "uuuu",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-23T04:06:54.051Z"
-    },
-    {
-      "_id": "id_4ekl72g9g",
-      "username": "uuuu",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-23T04:07:43.001Z"
-    },
-    {
-      "_id": "id_ggsazc212",
-      "username": "iiii",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_bf864358b76c53be4b34e778",
-      "createdAt": "2026-11-23T04:07:48.979Z"
-    },
-    {
-      "_id": "id_rxtjv32q9",
-      "username": "vik",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_bfcd2583bbc8635b7d605808",
-      "createdAt": "2026-11-24T10:02:22.941Z"
-    },
-    {
-      "_id": "id_s56oj9s0v",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:30:46.144Z"
-    },
-    {
-      "_id": "id_21k01bf8x",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:30:47.146Z"
-    },
-    {
-      "_id": "id_xhqrp8xm9",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:32:56.811Z"
-    },
-    {
-      "_id": "id_c9o9jtylz",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:33:01.346Z"
-    },
-    {
-      "_id": "id_oybd3lowj",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:33:01.979Z"
-    },
-    {
-      "_id": "id_qmuwntwnk",
-      "username": "",
-      "role": "admin",
-      "success": false,
-      "reason": "missing_credentials",
-      "createdAt": "2026-11-27T17:35:04.857Z"
-    },
-    {
-      "_id": "id_t813qhz6a",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:58:55.072Z"
-    },
-    {
-      "_id": "id_utmpwtlv3",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-27T17:58:57.650Z"
-    },
-    {
-      "_id": "id_3bz8oqpii",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-27T18:02:10.446Z"
-    },
-    {
-      "_id": "id_r9hlt72mv",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-27T18:08:41.291Z"
-    },
-    {
-      "_id": "id_qc6odb8nb",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-27T18:14:05.640Z"
-    },
-    {
-      "_id": "id_816qfa7kk",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-28T10:27:04.132Z"
-    },
-    {
-      "_id": "id_d9otjj8lv",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-28T10:47:36.655Z"
-    },
-    {
-      "_id": "id_9fthf7fff",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:22:34.127Z"
-    },
-    {
-      "_id": "id_23ev2ylej",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:22:40.093Z"
-    },
-    {
-      "_id": "id_ee3rk8s30",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:22:48.319Z"
-    },
-    {
-      "_id": "id_etqi6fuj8",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:22:56.802Z"
-    },
-    {
-      "_id": "id_h0n40b3co",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:10.129Z"
-    },
-    {
-      "_id": "id_81xmu57df",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:14.532Z"
-    },
-    {
-      "_id": "id_4jry2kp8a",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:20.998Z"
-    },
-    {
-      "_id": "id_utds61xu3",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:25.829Z"
-    },
-    {
-      "_id": "id_3yto5fjd3",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:29.136Z"
-    },
-    {
-      "_id": "id_ly2h4xnge",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:30.747Z"
-    },
-    {
-      "_id": "id_ehvmmifte",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:23:37.528Z"
-    },
-    {
-      "_id": "id_yy0u39wj8",
-      "username": "Vikass",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:28:28.730Z"
-    },
-    {
-      "_id": "id_9r67hm0wx",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:28:33.425Z"
-    },
-    {
-      "_id": "id_2odmexzl7",
-      "username": "Viikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:28:47.710Z"
-    },
-    {
-      "_id": "id_x1xaht79z",
-      "username": "Vikas",
-      "role": "admin",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T07:28:52.318Z"
-    },
-    {
-      "_id": "id_ss0q1buij",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-29T08:28:32.042Z"
-    },
-    {
-      "_id": "id_g22gfgfff",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-29T11:10:06.760Z"
-    },
-    {
-      "_id": "id_w26ch1zz9",
-      "username": "Vikas",
-      "role": "admin",
-      "success": true,
-      "userId": "usr_admin_9b8975829dc388941520596b",
-      "createdAt": "2026-11-29T18:01:01.904Z"
-    },
-    {
-      "_id": "id_legrstwrr",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T18:01:57.084Z"
-    },
-    {
-      "_id": "id_zsqohrt3h",
-      "username": "Diya",
-      "role": "college_gs",
-      "success": false,
-      "reason": "invalid_credentials",
-      "createdAt": "2026-11-29T18:01:58.417Z"
-    },
-    {
-      "_id": "id_pub37yrcs",
-      "username": "dddd",
-      "role": "college_gs",
-      "success": true,
-      "userId": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
-      "createdAt": "2026-11-29T18:02:23.154Z"
     }
   ]
 }

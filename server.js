@@ -14,18 +14,68 @@ const path = require('path');
 const url = require('url');
 const crypto = require('crypto');
 const querystring = require('querystring');
+const { initializeApp, cert, getApps } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
 
 const PORT = process.env.PORT || 8080;
 const DB_FILE = path.join(__dirname, 'data', 'melange_db.json');
+const SERVICE_ACCOUNT_FILE = path.join(__dirname, 'serviceAccountKey.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const JWT_SECRET = process.env.JWT_SECRET || 'melange_fest_super_secret_jwt_key_2026';
 
 // -------------------------------------------------------------
-// Database Engine (MongoDB / Mongoose Compatible In-Memory & Persistent Engine)
+// Firebase Admin & Firestore Initialization
+// -------------------------------------------------------------
+function initFirestore() {
+  let serviceAccount = null;
+
+  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+    try {
+      serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+    } catch (err) {
+      console.error('Failed to parse FIREBASE_SERVICE_ACCOUNT env var:', err.message);
+    }
+  } else if (fs.existsSync(SERVICE_ACCOUNT_FILE)) {
+    try {
+      serviceAccount = require(SERVICE_ACCOUNT_FILE);
+    } catch (err) {
+      console.error('Failed to load serviceAccountKey.json:', err.message);
+    }
+  }
+
+  if (!serviceAccount) {
+    return { firestore: null, projectId: null };
+  }
+
+  try {
+    if (getApps().length === 0) {
+      initializeApp({
+        credential: cert(serviceAccount)
+      });
+    }
+    const firestore = getFirestore();
+    firestore.settings({ ignoreUndefinedProperties: true });
+    return {
+      firestore,
+      projectId: serviceAccount.project_id || null
+    };
+  } catch (err) {
+    console.error('Firebase initialization failed, falling back to local JSON:', err.message);
+    return { firestore: null, projectId: null };
+  }
+}
+
+const firebaseContext = initFirestore();
+
+// -------------------------------------------------------------
+// Database Engine (Firebase Firestore + Local JSON Cache)
 // -------------------------------------------------------------
 class Database {
-  constructor(filePath) {
+  constructor(filePath, firestore = null, projectId = null) {
     this.filePath = filePath;
+    this.firestore = firestore;
+    this.projectId = projectId;
+    this.pendingWrites = new Set();
     this.data = {
       users: [],
       loginHistory: [],
@@ -40,11 +90,115 @@ class Database {
     this.load();
   }
 
+  sanitizeDoc(doc) {
+    return JSON.parse(JSON.stringify(doc));
+  }
+
+  docIdFor(docOrId) {
+    const raw = typeof docOrId === 'string' ? docOrId : (docOrId && docOrId._id);
+    return String(raw || '').replace(/\//g, '_');
+  }
+
+  trackWrite(promise) {
+    if (!promise) return Promise.resolve();
+    this.pendingWrites.add(promise);
+    const wrapped = promise
+      .catch(err => {
+        console.error('Firestore sync error:', err.message);
+      })
+      .finally(() => {
+        this.pendingWrites.delete(promise);
+      });
+    return wrapped;
+  }
+
+  async flush() {
+    if (this.pendingWrites.size === 0) return;
+    await Promise.allSettled(Array.from(this.pendingWrites));
+  }
+
+  async writeBatchDocs(collectionName, docs) {
+    if (!this.firestore || !Array.isArray(docs) || docs.length === 0) return;
+    const CHUNK_SIZE = 400;
+    for (let i = 0; i < docs.length; i += CHUNK_SIZE) {
+      const chunk = docs.slice(i, i + CHUNK_SIZE);
+      const batch = this.firestore.batch();
+      for (const doc of chunk) {
+        if (!doc || !doc._id) continue;
+        const ref = this.firestore.collection(collectionName).doc(this.docIdFor(doc));
+        batch.set(ref, this.sanitizeDoc(doc));
+      }
+      await batch.commit();
+    }
+  }
+
+  async init() {
+    if (!this.firestore) return;
+    try {
+      const collectionNames = Object.keys(this.data);
+      await Promise.all(collectionNames.map(async (name) => {
+        const snapshot = await this.firestore.collection(name).get();
+        if (!snapshot.empty) {
+          this.data[name] = snapshot.docs.map(docSnap => {
+            const payload = docSnap.data() || {};
+            return {
+              _id: payload._id || docSnap.id,
+              ...payload
+            };
+          });
+        } else if (Array.isArray(this.data[name]) && this.data[name].length > 0) {
+          await this.writeBatchDocs(name, this.data[name]);
+        }
+      }));
+      this.save();
+    } catch (err) {
+      console.error('Failed to sync initial state with Firebase Firestore, using local JSON:', err.message);
+    }
+  }
+
+  syncDoc(collectionName, doc) {
+    if (!this.firestore || !doc || !doc._id) return Promise.resolve();
+    const ref = this.firestore.collection(collectionName).doc(this.docIdFor(doc));
+    return this.trackWrite(ref.set(this.sanitizeDoc(doc)));
+  }
+
+  deleteDoc(collectionName, docId) {
+    if (!this.firestore || !docId) return Promise.resolve();
+    const ref = this.firestore.collection(collectionName).doc(this.docIdFor(docId));
+    return this.trackWrite(ref.delete());
+  }
+
+  async syncCollection(collectionName) {
+    if (!this.firestore) return;
+    const docs = Array.isArray(this.data[collectionName]) ? this.data[collectionName] : [];
+    const currentIds = new Set(docs.map(doc => this.docIdFor(doc)));
+    const snapshot = await this.firestore.collection(collectionName).get();
+    const batch = this.firestore.batch();
+    let opCount = 0;
+
+    for (const existingSnap of snapshot.docs) {
+      if (!currentIds.has(existingSnap.id)) {
+        batch.delete(existingSnap.ref);
+        opCount++;
+      }
+    }
+    if (opCount > 0) {
+      await batch.commit();
+    }
+    if (docs.length > 0) {
+      await this.writeBatchDocs(collectionName, docs);
+    }
+  }
+
   load() {
     try {
       if (fs.existsSync(this.filePath)) {
         const raw = fs.readFileSync(this.filePath, 'utf8');
-        this.data = JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        this.data = {
+          ...this.data,
+          ...parsed
+        };
       }
     } catch (err) {
       console.error('Failed to load database file, using in-memory state:', err.message);
@@ -99,6 +253,7 @@ class Database {
         };
         this.data[name].push(newDoc);
         this.save();
+        this.syncDoc(name, newDoc);
         return newDoc;
       },
       updateOne: (filter, update) => {
@@ -115,6 +270,7 @@ class Database {
           updatedAt: new Date().toISOString()
         };
         this.save();
+        this.syncDoc(name, this.data[name][index]);
         return this.data[name][index];
       },
       deleteOne: (filter) => {
@@ -125,8 +281,11 @@ class Database {
           return true;
         });
         if (index === -1) return false;
-        this.data[name].splice(index, 1);
+        const [removed] = this.data[name].splice(index, 1);
         this.save();
+        if (removed && removed._id) {
+          this.deleteDoc(name, removed._id);
+        }
         return true;
       },
       countDocuments: (filter = {}) => {
@@ -136,7 +295,7 @@ class Database {
   }
 }
 
-const db = new Database(DB_FILE);
+const db = new Database(DB_FILE, firebaseContext.firestore, firebaseContext.projectId);
 
 // -------------------------------------------------------------
 // Security & JWT Helpers
@@ -157,6 +316,7 @@ function updateUserPassword(user, password) {
   if (updatedUser && Object.prototype.hasOwnProperty.call(updatedUser, 'password')) {
     delete updatedUser.password;
     db.save();
+    db.syncDoc('users', updatedUser);
   }
   return updatedUser;
 }
@@ -179,7 +339,7 @@ function verifyPassword(password, user) {
   return isLegacyMatch;
 }
 
-function migrateLegacyPasswords() {
+async function migrateLegacyPasswords() {
   let changed = false;
   for (const user of db.getCollection('users').find()) {
     if (typeof user.password !== 'string') continue;
@@ -189,10 +349,11 @@ function migrateLegacyPasswords() {
     delete user.password;
     changed = true;
   }
-  if (changed) db.save();
+  if (changed) {
+    db.save();
+    await db.syncCollection('users');
+  }
 }
-
-migrateLegacyPasswords();
 
 const LEGACY_DEMO_USER_IDS = new Set([
   'usr_admin',
@@ -203,16 +364,15 @@ const LEGACY_DEMO_USER_IDS = new Set([
   'usr_gs_sx'
 ]);
 
-function removeLegacyDemoUsers() {
+async function removeLegacyDemoUsers() {
   const users = Array.isArray(db.data.users) ? db.data.users : [];
   const remainingUsers = users.filter(user => !LEGACY_DEMO_USER_IDS.has(user._id));
   if (remainingUsers.length !== users.length) {
     db.data.users = remainingUsers;
     db.save();
+    await db.syncCollection('users');
   }
 }
-
-removeLegacyDemoUsers();
 
 function recordLoginAttempt(username, role, success, reason, userId) {
   const attempt = {
@@ -808,6 +968,7 @@ const server = http.createServer(async (req, res) => {
     if (updatedUser && Object.prototype.hasOwnProperty.call(updatedUser, 'password')) {
       delete updatedUser.password;
       db.save();
+      db.syncDoc('users', updatedUser);
     }
 
     return sendJSON(res, 200, {
@@ -1721,18 +1882,49 @@ const server = http.createServer(async (req, res) => {
     return sendJSON(res, 200, { success: true, announcements: list });
   }
 
+  if (pathname === '/api/health' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      database: db.firestore ? 'firestore' : 'json',
+      projectId: db.projectId || null
+    });
+  }
+
   // ===========================================================
   // FRONTEND STATIC FILES & SPA FALLBACK
   // ===========================================================
   serveStatic(req, res, pathname);
 });
 
-server.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(` MELANGE EVENT MANAGEMENT PORTAL - SERVER ACTIVE     `);
-  console.log(`=======================================================`);
-  console.log(` Server URL : http://localhost:${PORT}`);
-  console.log(` Mode       : Production REST + React SPA`);
-  console.log(` Database   : Persistent JSON Engine (${DB_FILE})`);
-  console.log(`=======================================================`);
+async function startServer() {
+  await db.init();
+  await migrateLegacyPasswords();
+  await removeLegacyDemoUsers();
+
+  server.listen(PORT, () => {
+    console.log(`=======================================================`);
+    console.log(` MELANGE EVENT MANAGEMENT PORTAL - SERVER ACTIVE     `);
+    console.log(`=======================================================`);
+    console.log(` Server URL : http://localhost:${PORT}`);
+    console.log(` Mode       : Production REST + React SPA`);
+    if (db.firestore) {
+      console.log(` Database   : Firebase Firestore (${db.projectId}) + Local Cache`);
+    } else {
+      console.log(` Database   : Persistent JSON Engine (${DB_FILE})`);
+    }
+    console.log(`=======================================================`);
+  });
+}
+
+async function shutdown() {
+  await db.flush();
+  server.close(() => process.exit(0));
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
+startServer().catch(err => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
 });

@@ -2,7 +2,13 @@
  * Melange '26 - General Secretary (GS) & Fest Admin Authentication Controller
  * Enforces exclusive college representation for GS & Fest Control Room access for Admin
  */
-
+import { StorageManager } from "./data.js";
+import { db } from "./firebase.js";
+import { 
+  collection, 
+  getDocs, 
+  addDoc 
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const AuthManager = {
   currentGS: null,
 

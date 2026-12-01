@@ -846,3 +846,4 @@ const StorageManager = {
     this.init();
   }
 };
+export { StorageManager };
