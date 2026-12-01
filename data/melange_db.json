@@ -1,0 +1,688 @@
+{
+  "users": [
+    {
+      "_id": "usr_gs_bf864358b76c53be4b34e778",
+      "username": "iiii",
+      "passwordHash": "f257b99e91599cb25bb2464076534c8a3f5c832273a45667d9c6beaeba56c04b884cb0ffefc52ae95b51020276c2e80280968c4d57d18fb86ce036b6e38ea294",
+      "passwordSalt": "c77b829ddd7c4d203f25cda0eff4f6fb",
+      "name": "uuuu",
+      "role": "college_gs",
+      "title": "General Secretary",
+      "collegeId": "KJS05",
+      "activeSessions": 0,
+      "createdAt": "2026-11-23T04:07:31.042Z",
+      "lastLogin": "2026-11-23T04:07:48.970Z",
+      "updatedAt": "2026-11-23T04:08:24.529Z"
+    },
+    {
+      "_id": "usr_admin_9b8975829dc388941520596b",
+      "username": "Vikas",
+      "passwordHash": "92b303a5faf37bf6c943fdc251ee10f76e714c4bc22f04579d7e28f309e300ca7cba0385c21fe907c3f28c2d80d08c6d63fea14c8151987f29ad1279eef92c9c",
+      "passwordSalt": "aea948c7268a48e2dab44e06f1d04f54",
+      "name": "Vikas Shirode",
+      "role": "admin",
+      "title": "Event Administrator",
+      "activeSessions": 3,
+      "createdAt": "2026-11-27T18:02:02.253Z",
+      "lastLogin": "2026-11-29T18:01:01.901Z",
+      "updatedAt": "2026-11-29T18:01:42.872Z"
+    },
+    {
+      "_id": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
+      "username": "dddd",
+      "passwordHash": "213d3f7385baf180945bfe6b20352d481bcd0b5bacd609292edf9ec3f9f089ec4e0636142002052656a629966d530ffe30f91a0845f64d2ecad6982ff5883a2b",
+      "passwordSalt": "0cf9d4bbf4f183c996c383b1e94450d1",
+      "name": "dddd",
+      "role": "college_gs",
+      "title": "General Secretary",
+      "collegeId": "DDDD01",
+      "activeSessions": 1,
+      "createdAt": "2026-11-29T18:02:15.116Z",
+      "lastLogin": "2026-11-29T18:02:23.152Z",
+      "updatedAt": "2026-11-29T18:02:23.152Z"
+    }
+  ],
+  "colleges": [
+    {
+      "_id": "col_1646dd788b1e",
+      "id": "DDDD01",
+      "name": "dddd",
+      "code": "DDDD",
+      "status": "Active",
+      "gsName": "dddd",
+      "gsEmail": "",
+      "contact": "",
+      "participantCount": 0,
+      "city": "",
+      "createdAt": "2026-11-29T18:02:15.001Z"
+    }
+  ],
+  "events": [
+    {
+      "_id": "ev_dance",
+      "id": "ev_dance",
+      "name": "Solo Dance Face-off",
+      "category": "Cultural",
+      "date": "Feb 22, 2026",
+      "time": "10:00 AM",
+      "venue": "Main Amphitheatre",
+      "status": "Open",
+      "maxParticipants": 50,
+      "fee": 200
+    },
+    {
+      "_id": "ev_band",
+      "id": "ev_band",
+      "name": "Battle of the Bands",
+      "category": "Music & Dance",
+      "date": "Feb 22, 2026",
+      "time": "02:00 PM",
+      "venue": "Rock Arena",
+      "status": "Open",
+      "maxParticipants": 20,
+      "fee": 800
+    },
+    {
+      "_id": "ev_fashion",
+      "id": "ev_fashion",
+      "name": "Fashion Show",
+      "category": "Fashion & Art",
+      "date": "Feb 23, 2026",
+      "time": "05:00 PM",
+      "venue": "Grand Auditorium",
+      "status": "Open",
+      "maxParticipants": 15,
+      "fee": 1000
+    },
+    {
+      "_id": "ev_drama",
+      "id": "ev_drama",
+      "name": "Street Play",
+      "category": "Drama",
+      "date": "Feb 24, 2026",
+      "time": "11:00 AM",
+      "venue": "Quadrangle",
+      "status": "Open",
+      "maxParticipants": 25,
+      "fee": 500
+    },
+    {
+      "_id": "ev_hack",
+      "id": "ev_hack",
+      "name": "24hr Code Hackathon",
+      "category": "Technical",
+      "date": "Feb 24, 2026",
+      "time": "09:00 AM",
+      "venue": "Tech Center Hall A",
+      "status": "Open",
+      "maxParticipants": 40,
+      "fee": 300
+    },
+    {
+      "_id": "ev_quiz",
+      "id": "ev_quiz",
+      "name": "National Quiz Bowl",
+      "category": "Literary",
+      "date": "Feb 25, 2026",
+      "time": "01:00 PM",
+      "venue": "Seminar Hall 3",
+      "status": "Open",
+      "maxParticipants": 30,
+      "fee": 150
+    }
+  ],
+  "registrations": [
+    {
+      "_id": "reg_0042",
+      "regId": "REG-0042",
+      "studentName": "Aryan Kapoor",
+      "gender": "Male",
+      "contact": "+91 98765 43210",
+      "email": "email@alentad.com",
+      "collegeId": "AEC04",
+      "collegeName": "AEC Metro College",
+      "department": "CSE",
+      "year": "3rd Yr",
+      "events": [
+        "Solo Dance Face-off",
+        "Street Play"
+      ],
+      "eventName": "Solo Dance Face-off, Street Play",
+      "teamName": "AEC Dance Crew",
+      "status": "Approved",
+      "registeredDate": "Oct 12, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Approved once for all festival events."
+    },
+    {
+      "_id": "reg_0043",
+      "regId": "REG-0043",
+      "studentName": "Tanvi Shah",
+      "gender": "Female",
+      "contact": "+91 98765 22334",
+      "email": "tanvi.shah@aec.edu",
+      "collegeId": "AEC04",
+      "collegeName": "AEC Metro College",
+      "department": "IT",
+      "year": "2nd Yr",
+      "events": [
+        "Fashion Show"
+      ],
+      "eventName": "Fashion Show",
+      "teamName": "AEC Haute",
+      "status": "Pending",
+      "registeredDate": "Oct 12, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Awaiting single administrative approval."
+    },
+    {
+      "_id": "reg_0044",
+      "regId": "REG-0044",
+      "studentName": "Kabir Mehta",
+      "gender": "Male",
+      "contact": "+91 98765 33445",
+      "email": "kabir.m@aec.edu",
+      "collegeId": "AEC04",
+      "collegeName": "AEC Metro College",
+      "department": "Mechanical",
+      "year": "4th Yr",
+      "events": [
+        "Battle of the Bands",
+        "Solo Dance Face-off"
+      ],
+      "eventName": "Battle of the Bands, Solo Dance Face-off",
+      "teamName": "AEC Rock Crew",
+      "status": "Pending",
+      "registeredDate": "Oct 12, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Pending student verification."
+    },
+    {
+      "_id": "reg_0045",
+      "regId": "REG-0045",
+      "studentName": "Aarav Mehta",
+      "gender": "Male",
+      "contact": "+91 98765 43210",
+      "email": "aarav.m@stxaviers.edu",
+      "collegeId": "STX01",
+      "collegeName": "St. Xavier's College",
+      "department": "Computer Science",
+      "year": "3rd Yr",
+      "events": [
+        "Battle of the Bands"
+      ],
+      "eventName": "Battle of the Bands",
+      "teamName": "The Xavier Octave",
+      "status": "Approved",
+      "registeredDate": "Oct 11, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Lead guitarist. Approved once."
+    },
+    {
+      "_id": "reg_0046",
+      "regId": "REG-0046",
+      "studentName": "Pooja Roy",
+      "gender": "Female",
+      "contact": "+91 98765 11223",
+      "email": "pooja.roy@iitb.ac.in",
+      "collegeId": "IITB02",
+      "collegeName": "IIT Bombay",
+      "department": "Design & Arts",
+      "year": "2nd Yr",
+      "events": [
+        "Fashion Show",
+        "National Quiz Bowl"
+      ],
+      "eventName": "Fashion Show, National Quiz Bowl",
+      "teamName": "Bombay Haute",
+      "status": "Pending",
+      "registeredDate": "Oct 10, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Pending single verification for 2 events."
+    },
+    {
+      "_id": "reg_0047",
+      "regId": "REG-0047",
+      "studentName": "Rohan Das",
+      "gender": "Male",
+      "contact": "+91 97654 32109",
+      "email": "rohan.das@somaiya.edu",
+      "collegeId": "KJS05",
+      "collegeName": "KJ Somaiya College",
+      "department": "Commerce",
+      "year": "4th Yr",
+      "events": [
+        "Street Play"
+      ],
+      "eventName": "Street Play",
+      "teamName": "Nukkad Natak Dal",
+      "status": "Approved",
+      "registeredDate": "Oct 09, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Approved once."
+    },
+    {
+      "_id": "reg_0048",
+      "regId": "REG-0048",
+      "studentName": "Ananya Joshi",
+      "gender": "Female",
+      "contact": "+91 98231 10022",
+      "email": "ananya.j@coeptech.ac.in",
+      "collegeId": "COEP03",
+      "collegeName": "COEP Technological University",
+      "department": "ECE",
+      "year": "3rd Yr",
+      "events": [
+        "24hr Code Hackathon"
+      ],
+      "eventName": "24hr Code Hackathon",
+      "teamName": "COEP Coders",
+      "status": "Approved",
+      "registeredDate": "Oct 08, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Hackathon team lead. Approved."
+    },
+    {
+      "_id": "reg_0049",
+      "regId": "REG-0049",
+      "studentName": "Vikramaditya Rao",
+      "gender": "Male",
+      "contact": "+91 98200 45678",
+      "email": "vikram.rao@vjti.edu",
+      "collegeId": "VJTI06",
+      "collegeName": "VJTI Mumbai",
+      "department": "IT",
+      "year": "4th Yr",
+      "events": [
+        "National Quiz Bowl"
+      ],
+      "eventName": "National Quiz Bowl",
+      "teamName": "VJTI Quiz League",
+      "status": "Rejected",
+      "registeredDate": "Oct 07, 2026",
+      "idCardUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
+      "idCardUploaded": true,
+      "remarks": "Rejected duplicate registration."
+    }
+  ],
+  "participants": [
+    {
+      "_id": "part_01",
+      "collegeId": "AEC04",
+      "name": "Aryan Kapoor",
+      "gender": "Male",
+      "department": "Computer Science",
+      "year": "2024",
+      "phone": "+91 98765 43210",
+      "email": "aryan.k@aecmetro.edu",
+      "eventId": "ev_dance",
+      "eventName": "Solo Dance Face-off",
+      "teamName": "Solo Entry",
+      "status": "Active",
+      "idCardUploaded": true,
+      "registeredAt": "2026-10-10T11:20:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "_id": "act_01",
+      "title": "ABC College added 20 participants",
+      "time": "Just now",
+      "timestamp": "2026-11-18T09:20:00.000Z",
+      "type": "participants_added",
+      "icon": "user-plus",
+      "color": "emerald"
+    },
+    {
+      "_id": "act_02",
+      "title": "New event 'Dance Competition' created",
+      "time": "2 hours ago",
+      "timestamp": "2026-11-18T07:20:00.000Z",
+      "type": "event_created",
+      "icon": "calendar-plus",
+      "color": "amber"
+    },
+    {
+      "_id": "act_03",
+      "title": "XYZ College registration completed",
+      "time": "2 hours ago",
+      "timestamp": "2026-11-18T07:15:00.000Z",
+      "type": "registration_complete",
+      "icon": "file-check",
+      "color": "blue"
+    }
+  ],
+  "notifications": [
+    {
+      "_id": "notif_01",
+      "title": "High Registration Alert",
+      "message": "Solo Dance Face-off is currently at 75% capacity with only 5 slots remaining.",
+      "type": "warning",
+      "targetRole": "all",
+      "read": false,
+      "time": "10 minutes ago"
+    }
+  ],
+  "announcements": [
+    {
+      "_id": "ann_01",
+      "title": "Official Welcome to Melange '26",
+      "content": "All participating colleges are requested to report with student ID credentials at the Central Quadrangle.",
+      "author": "Alex Carter (Fest Admin)",
+      "date": "2026-10-15"
+    }
+  ],
+  "loginHistory": [
+    {
+      "_id": "id_3w6dui8ow",
+      "username": "uuuu",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-23T04:06:54.051Z"
+    },
+    {
+      "_id": "id_4ekl72g9g",
+      "username": "uuuu",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-23T04:07:43.001Z"
+    },
+    {
+      "_id": "id_ggsazc212",
+      "username": "iiii",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_bf864358b76c53be4b34e778",
+      "createdAt": "2026-11-23T04:07:48.979Z"
+    },
+    {
+      "_id": "id_rxtjv32q9",
+      "username": "vik",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_bfcd2583bbc8635b7d605808",
+      "createdAt": "2026-11-24T10:02:22.941Z"
+    },
+    {
+      "_id": "id_s56oj9s0v",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:30:46.144Z"
+    },
+    {
+      "_id": "id_21k01bf8x",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:30:47.146Z"
+    },
+    {
+      "_id": "id_xhqrp8xm9",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:32:56.811Z"
+    },
+    {
+      "_id": "id_c9o9jtylz",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:33:01.346Z"
+    },
+    {
+      "_id": "id_oybd3lowj",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:33:01.979Z"
+    },
+    {
+      "_id": "id_qmuwntwnk",
+      "username": "",
+      "role": "admin",
+      "success": false,
+      "reason": "missing_credentials",
+      "createdAt": "2026-11-27T17:35:04.857Z"
+    },
+    {
+      "_id": "id_t813qhz6a",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:58:55.072Z"
+    },
+    {
+      "_id": "id_utmpwtlv3",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-27T17:58:57.650Z"
+    },
+    {
+      "_id": "id_3bz8oqpii",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:02:10.446Z"
+    },
+    {
+      "_id": "id_r9hlt72mv",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:08:41.291Z"
+    },
+    {
+      "_id": "id_qc6odb8nb",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-27T18:14:05.640Z"
+    },
+    {
+      "_id": "id_816qfa7kk",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-28T10:27:04.132Z"
+    },
+    {
+      "_id": "id_d9otjj8lv",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-28T10:47:36.655Z"
+    },
+    {
+      "_id": "id_9fthf7fff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:34.127Z"
+    },
+    {
+      "_id": "id_23ev2ylej",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:40.093Z"
+    },
+    {
+      "_id": "id_ee3rk8s30",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:48.319Z"
+    },
+    {
+      "_id": "id_etqi6fuj8",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:22:56.802Z"
+    },
+    {
+      "_id": "id_h0n40b3co",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:10.129Z"
+    },
+    {
+      "_id": "id_81xmu57df",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:14.532Z"
+    },
+    {
+      "_id": "id_4jry2kp8a",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:20.998Z"
+    },
+    {
+      "_id": "id_utds61xu3",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:25.829Z"
+    },
+    {
+      "_id": "id_3yto5fjd3",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:29.136Z"
+    },
+    {
+      "_id": "id_ly2h4xnge",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:30.747Z"
+    },
+    {
+      "_id": "id_ehvmmifte",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:23:37.528Z"
+    },
+    {
+      "_id": "id_yy0u39wj8",
+      "username": "Vikass",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:28.730Z"
+    },
+    {
+      "_id": "id_9r67hm0wx",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:33.425Z"
+    },
+    {
+      "_id": "id_2odmexzl7",
+      "username": "Viikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:47.710Z"
+    },
+    {
+      "_id": "id_x1xaht79z",
+      "username": "Vikas",
+      "role": "admin",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T07:28:52.318Z"
+    },
+    {
+      "_id": "id_ss0q1buij",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T08:28:32.042Z"
+    },
+    {
+      "_id": "id_g22gfgfff",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T11:10:06.760Z"
+    },
+    {
+      "_id": "id_w26ch1zz9",
+      "username": "Vikas",
+      "role": "admin",
+      "success": true,
+      "userId": "usr_admin_9b8975829dc388941520596b",
+      "createdAt": "2026-11-29T18:01:01.904Z"
+    },
+    {
+      "_id": "id_legrstwrr",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:57.084Z"
+    },
+    {
+      "_id": "id_zsqohrt3h",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": false,
+      "reason": "invalid_credentials",
+      "createdAt": "2026-11-29T18:01:58.417Z"
+    },
+    {
+      "_id": "id_pub37yrcs",
+      "username": "dddd",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_7c8ca5731c9c2cb9e427e1f8",
+      "createdAt": "2026-11-29T18:02:23.154Z"
+    }
+  ]
+}
