@@ -40,6 +40,20 @@
       "createdAt": "2026-11-23T04:07:31.042Z",
       "lastLogin": "2026-11-23T04:07:48.970Z",
       "updatedAt": "2026-11-23T04:08:24.529Z"
+    },
+    {
+      "_id": "usr_gs_bc9cfede26d6fe8c0f73b4a6",
+      "username": "DIya",
+      "passwordHash": "551ca70b84655c31d7283b654f0671095efd3e7e3ad483b8bcc9e51e3f8a053439f255e922822c80ce838c94116f52eb58c94ba78dda296d0f437b20162923ec",
+      "passwordSalt": "c938a1499de85368861cd89643e22eb4",
+      "name": "Diya",
+      "role": "college_gs",
+      "title": "General Secretary",
+      "collegeId": "SC02",
+      "activeSessions": 1,
+      "createdAt": "2026-12-01T16:04:25.027Z",
+      "lastLogin": "2026-12-01T16:04:41.530Z",
+      "updatedAt": "2026-12-01T16:04:41.531Z"
     }
   ],
   "loginHistory": [
@@ -346,6 +360,14 @@
       "success": false,
       "reason": "invalid_credentials",
       "createdAt": "2026-11-29T18:01:58.417Z"
+    },
+    {
+      "_id": "id_cqqu63l3o",
+      "username": "Diya",
+      "role": "college_gs",
+      "success": true,
+      "userId": "usr_gs_bc9cfede26d6fe8c0f73b4a6",
+      "createdAt": "2026-12-01T16:04:41.534Z"
     }
   ],
   "colleges": [
@@ -361,6 +383,19 @@
       "participantCount": 0,
       "city": "",
       "createdAt": "2026-11-29T18:02:15.001Z"
+    },
+    {
+      "_id": "col_63e87b67f2ef",
+      "id": "SC02",
+      "name": "SNDT College",
+      "code": "SC",
+      "status": "Active",
+      "gsName": "Diya",
+      "gsEmail": "",
+      "contact": "",
+      "participantCount": 0,
+      "city": "",
+      "createdAt": "2026-12-01T16:04:24.854Z"
     }
   ],
   "events": [
