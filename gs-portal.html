@@ -2752,6 +2752,7 @@
 
     // Official College Credentials (Login database)
     const AUTH_TOKEN_KEY = 'melange_gs_jwt_token';
+    const API_BASE_URL = 'https://melangesndt.onrender.com';
     const SEED_COLLEGES = [
       {"id":"coep","name":"COEP Technological University","shortCode":"COEP","city":"Pune","gsName":"Priya Deshmukh","gsDesignation":"Gymkhana General Secretary","email":"gs.gymkhana@coeptech.ac.in","phone":"+91 98231 10022","badgeColor":"#3b82f6","contingentSize":42,"avatar":"🏛️"},
       {"id":"mit","name":"MIT World Peace University","shortCode":"MIT-WPU","city":"Pune","gsName":"Aryan Sharma","gsDesignation":"President & General Secretary","email":"gs.council@mitwpu.edu.in","phone":"+91 98232 20033","badgeColor":"#8b5cf6","contingentSize":38,"avatar":"🕊️"},
@@ -3112,7 +3113,7 @@
     async function authRequest(path, method = 'GET', payload, token = sessionStorage.getItem(AUTH_TOKEN_KEY)) {
       const headers = { 'Content-Type': 'application/json' };
       if (token) headers.Authorization = `Bearer ${token}`;
-      const response = await fetch(path, {
+      const response = await fetch(`${API_BASE_URL}${path}`, {
         method,
         headers,
         ...(payload ? { body: JSON.stringify(payload) } : {})
