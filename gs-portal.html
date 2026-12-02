@@ -2929,21 +2929,31 @@
     /* ==========================================================================
        AUTHENTICATION & LOGIN HANDLING
        ========================================================================== */
-    async function authRequest(path, method = 'GET', payload, token = sessionStorage.getItem(AUTH_TOKEN_KEY)) {
-      const headers = { 'Content-Type': 'application/json' };
-      if (token) headers.Authorization = `Bearer ${token}`;
-      const response = await fetch(path, {
+
+const API_BASE_URL = 'https://melange-zu84.onrender.com';
+async function authRequest(path, method = 'GET', payload, token = sessionStorage.getItem(AUTH_TOKEN_KEY)) {
+    const headers = {
+        'Content-Type': 'application/json'
+    };
+
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, {
         method,
         headers,
         ...(payload ? { body: JSON.stringify(payload) } : {})
-      });
-      const data = await response.json();
-      if (!response.ok || !data.success) {
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
         throw new Error(data.message || 'Authentication request failed.');
-      }
-      return data;
     }
 
+    return data;
+}
     function authErrorMessage(error) {
       return error instanceof TypeError
         ? 'Cannot reach the database server. Start the Node server and try again.'
