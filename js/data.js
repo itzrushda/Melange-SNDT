@@ -32,8 +32,8 @@ const MELANGE_DATA = {
     {
       id: "creative",
       number: "Zone 01",
-      name: "Creative Zone",
-      subtitle: "Role Editing, CineVFX Studio, Graffiti & Photography",
+      name: "Create Zone",
+      subtitle: "Mobile Photography,Reel Challenge,Poster Making",
       icon: "palette",
       themeColor: "#ec4899", // Rose Pink
       image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=800&q=80",
@@ -43,10 +43,10 @@ const MELANGE_DATA = {
       description: "On-the-spot photo manipulation for assigned roles, live cinematic VFX compositing, urban wall graffiti, and street photography."
     },
     {
-      id: "thinking",
+      id: "Speak and Think",
       number: "Zone 02",
-      name: "Thinking Zone",
-      subtitle: "On-the-Spot Debate, Chanakya Mega Quiz & Mock Press",
+      name: "Speak & Think Zone",
+      subtitle: "Debate,Fact Checking Challenge ",
       icon: "brain",
       themeColor: "#38bdf8", // Electric Cyan / Sky
       image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80",
@@ -59,7 +59,7 @@ const MELANGE_DATA = {
       id: "entertainment",
       number: "Zone 03",
       name: "Entertainment Zone",
-      subtitle: "Mega Dance Battle, Acoustic Singing & Nukkad Natak",
+      subtitle: "Dance,Singing,Monolgue,Beat Box,Open mic",
       icon: "masks-theater",
       themeColor: "#8b5cf6", // Royal Violet
       image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
@@ -72,7 +72,7 @@ const MELANGE_DATA = {
       id: "discover",
       number: "Zone 04",
       name: "Discover Zone",
-      subtitle: "Treasure Hunt, CSI Mystery Solving & Campus Decathlon",
+      subtitle: "Workshop, VFX and AI demonstration",
       icon: "compass",
       themeColor: "#10b981", // Emerald Green
       image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80",
