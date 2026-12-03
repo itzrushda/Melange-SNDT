@@ -1,18 +1,38 @@
 {
-  "users": [
-  ],
-  "colleges": [
-  ],
-  "events": [
-  ],
+  "users": [],
+  "loginHistory": [],
+  "colleges": [],
+  "events": [],
   "participants": [
+    {
+      "_id": "part_01",
+      "collegeId": "AEC04",
+      "name": "Aryan Kapoor",
+      "gender": "Male",
+      "department": "Computer Science",
+      "year": "2024",
+      "phone": "+91 98765 43210",
+      "email": "aryan.k@aecmetro.edu",
+      "eventId": "ev_dance",
+      "eventName": "Solo Dance Face-off",
+      "teamName": "Solo Entry",
+      "status": "Active",
+      "idCardUploaded": true,
+      "registeredAt": "2026-10-10T11:20:00.000Z"
+    }
   ],
-  "registrations": [
-  ],
-  "activities": [
-  ],
+  "registrations": [],
+  "activities": [],
   "notifications": [
+    {
+      "_id": "notif_01",
+      "title": "High Registration Alert",
+      "message": "Solo Dance Face-off is currently at 75% capacity with only 5 slots remaining.",
+      "type": "warning",
+      "targetRole": "all",
+      "read": false,
+      "time": "10 minutes ago"
+    }
   ],
-  "announcements": [
-  ]
+  "announcements": []
 }
