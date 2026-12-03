@@ -2434,10 +2434,11 @@
             type="button"
             id="showAdminSetupButton"
             onclick="showAdminSetupForm()"
-            style="display: block; width: 100%; margin-top: 16px; padding: 10px; border: 0; background: transparent; color: #d6b36a; font: inherit; cursor: pointer;"
+            style="display: none; width: 100%; margin-top: 16px; padding: 10px; border: 0; background: transparent; color: #d6b36a; font: inherit; cursor: pointer;"
           >
             First time? Set up the owner Admin account
           </button>
+          <div id="adminSetupUnavailable" role="status" style="display: none; margin-top: 16px; color: #fca5a5; font-size: 0.875rem; line-height: 1.5;"></div>
 
           <form id="adminSetupForm" onsubmit="handleAdminSetup(event)" style="display: none;">
             <div class="form-group">
@@ -2452,7 +2453,7 @@
                 class="form-input"
                 minlength="3"
                 maxlength="32"
-                pattern="[A-Za-z0-9_.-]{3,32}"
+                pattern="[A-Za-z0-9._\-]{3,32}"
                 autocomplete="username"
                 required
               />
@@ -2781,7 +2782,7 @@
                     placeholder="Leave blank to keep current username"
                     minlength="3"
                     maxlength="32"
-                    pattern="[A-Za-z0-9_.-]{3,32}"
+                    pattern="[A-Za-z0-9._\-]{3,32}"
                     autocomplete="username"
                   />
                 </div>
@@ -3151,6 +3152,12 @@
         headers,
         ...(payload ? { body: JSON.stringify(payload) } : {})
       });
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          `The authentication API is unavailable at this URL (HTTP ${response.status}). Run node server.js and open http://localhost:8080/admin-portal.html, or deploy the Node server; static hosting cannot create accounts.`
+        );
+      }
       const data = await response.json();
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Authentication request failed.");
@@ -3203,17 +3210,24 @@
     }
 
     async function refreshAdminSetupAvailability() {
+      const setupButton = document.getElementById("showAdminSetupButton");
+      const unavailableNotice = document.getElementById("adminSetupUnavailable");
+      setupButton.style.display = "none";
+      unavailableNotice.style.display = "none";
       try {
         const data = await authRequest("/api/auth/admin-setup-status");
-        document.getElementById("showAdminSetupButton").style.display = data.available ? "block" : "none";
+        setupButton.style.display = data.available ? "block" : "none";
       } catch (error) {
-        console.error("Could not check Admin setup status:", error);
+        unavailableNotice.textContent = `Admin setup requires the Node authentication server. ${authErrorMessage(error)}`;
+        unavailableNotice.style.display = "block";
+        console.error("Could not check Admin setup status:", error.message);
       }
     }
 
     function showAdminSetupForm() {
       document.getElementById("adminLoginForm").style.display = "none";
       document.getElementById("showAdminSetupButton").style.display = "none";
+      document.getElementById("adminSetupUnavailable").style.display = "none";
       document.getElementById("adminSetupForm").style.display = "block";
     }
 
