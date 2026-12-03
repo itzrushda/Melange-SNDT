@@ -1,4 +1,4 @@
-// Build static entry points for the GS portal and the event-management app.
+// Build static entry points for the portal selector and the event-management app.
 const fs = require('fs');
 const path = require('path');
 
@@ -24,11 +24,11 @@ const redirectPage = [
   '<head>',
   '  <meta charset="utf-8">',
   '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-  '  <title>Melange - General Secretary Portal</title>',
-  '  <script>window.location.replace("./gs-portal.html");</script>',
+  '  <title>Melange - Choose Portal</title>',
+  '  <script>window.location.replace("./home.html");</script>',
   '</head>',
   '<body>',
-  '  <p>Opening the GS Portal. <a href="./gs-portal.html">Continue to login</a>.</p>',
+  '  <p>Opening portal selection. <a href="./home.html">Choose Admin or GS Portal</a>.</p>',
   '</body>',
   '</html>',
   ''
@@ -42,4 +42,4 @@ for (const page of portalPages) {
   fs.copyFileSync(path.join(rootDir, page), path.join(publicDir, page));
 }
 
-console.log('Built GS Portal entry points and preserved the event-management app as app.html.');
+console.log('Built portal selection entry points and preserved the event-management app as app.html.');

@@ -55,7 +55,7 @@ The application replicates all **5 design boards (20 distinct smartphone screens
 
 ## 🚀 How to Run
 
-The default `index.html` opens the **GS Portal login**. The previous event-management app is kept separately as `app.html` (or `public/app.html`).
+The default `index.html` opens the **portal selection home page**, where visitors can choose the Admin or GS Portal. The previous event-management app is kept separately as `app.html` (or `public/app.html`).
 
 For GitHub Pages, publish the `main` branch from the repository root. The build script generates matching entry points for the repository root and the `public` folder, so the default route works with either Pages source.
 
